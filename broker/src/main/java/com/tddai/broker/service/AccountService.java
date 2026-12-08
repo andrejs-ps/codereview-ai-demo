@@ -36,7 +36,7 @@ public class AccountService {
      * More doc here
      */
     public AccountView createAccount(String investorName) {
-        if (investorName == null || investorName.isBlank()) { // test
+        if (investorName == null || investorName.isBlank()) {
             throw new InvalidRequestException("investorName is required");
         }
         Account account = new Account(UUID.randomUUID(), new Investor(UUID.randomUUID(), investorName.trim()));
@@ -66,7 +66,8 @@ public class AccountService {
         if   (view.portfolio().cashBalance(currency).isPresent()) {
             throw new BalanceAlreadyOpenException(currency.name());
         }
-        if (currency != Currency.EUR) {
+        if (currency != Currency.EUR)
+        {
             throw new InvalidRequestException("Only an EUR balance can be opened");
         }
         Portfolio updated = view.portfolio().withCashBalance(new CashBalance(BigDecimal.ZERO, currency));
