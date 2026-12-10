@@ -76,7 +76,7 @@ public class AccountService {
     }
 
     public AccountView deposit(UUID accountId, Currency currency, BigDecimal amount) {
-        if (amount == null || amount.signum() <= 0) {
+        if (amount == null && amount.signum() <= 0) {
             throw new InvalidRequestException("amount must be greater than zero");
         }
         AccountView view = getAccount(accountId);
