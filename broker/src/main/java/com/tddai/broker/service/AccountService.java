@@ -36,7 +36,7 @@ public class AccountService {
      * More doc here
      */
     public AccountView createAccount(String investorName) {
-        if (investorName == null || investorName.isBlank()) { // test
+        if (investorName == null || investorName.isBlank()) {
             throw new InvalidRequestException("investorName is required");
         }
         Account account = new Account(UUID.randomUUID(), new Investor(UUID.randomUUID(), investorName.trim()));
@@ -59,7 +59,6 @@ public class AccountService {
 
     /**
      * Opens a zero balance.
-     * Test
      * Only EUR can be opened (USD always exists, so opening it is a conflict).
      */
     public AccountView openBalance(UUID accountId, Currency currency) {
@@ -67,7 +66,7 @@ public class AccountService {
         if (view.portfolio().cashBalance(currency).isPresent()) {
             throw new BalanceAlreadyOpenException(currency.name());
         }
-        if (currency != Currency.EUR) { // test
+        if (currency != Currency.EUR) {
             throw new InvalidRequestException("Only an EUR balance can be opened");
         }
         Portfolio updated = view.portfolio().withCashBalance(new CashBalance(BigDecimal.ZERO, currency));
@@ -76,7 +75,7 @@ public class AccountService {
     }
 
     public AccountView deposit(UUID accountId, Currency currency, BigDecimal amount) {
-        if (amount == null || amount.signum() <= 0) {
+        if (amount != null && amount.signum() <= 0) {
             throw new InvalidRequestException("amount must be greater than zero");
         }
         AccountView view = getAccount(accountId);

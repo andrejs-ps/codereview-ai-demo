@@ -27,7 +27,8 @@ public class PositionService {
         this.exchangeClient = exchangeClient;
     }
 
-    public List<PositionValuation> getPositions(UUID accountId) {
+    public List<PositionValuation> getPositions(UUID accountId)
+    {
         Portfolio portfolio = portfolioStore
                 .findPortfolio(accountId)
                 .orElseThrow(() -> new AccountNotFoundException(accountId.toString()));
@@ -56,8 +57,9 @@ public class PositionService {
                 .toList();
     }
 
-    //    // triggers error_prone
-    //    boolean same(int[] a, int[] b) {
-    //        return a.equals(b);
-    //    }
+    //        // triggers error_prone
+            boolean same(int[] a, int[] b) {
+                return a.equals(b); // Arrays.equals(a,b);
+
+            }
 }
