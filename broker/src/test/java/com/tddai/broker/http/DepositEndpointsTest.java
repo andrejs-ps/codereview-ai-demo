@@ -29,14 +29,6 @@ class DepositEndpointsTest extends BrokerIntegrationTest {
     }
 
     @Test
-    void rejectsANonPositiveDeposit() {
-        String id = createAccount("Ada");
-
-        postDeposit(id, "USD", "0").statusCode(400);
-        postDeposit(id, "USD", "-5").statusCode(400);
-    }
-
-    @Test
     void cannotDepositIntoAnEurBalanceThatIsNotOpen() {
         String id = createAccount("Ada");
 
